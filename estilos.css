@@ -1,0 +1,243 @@
+:root {
+  --bg: #0b1020;
+  --bg2: #151d3d;
+  --card: #131a33;
+  --accent: #4cc9f0;
+  --accent2: #7b61ff;
+  --text: #e8ecf8;
+  --muted: #9aa5c8;
+  --err: #ff6b6b;
+  --border: #232c52;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wrap { width: 100%; max-width: 760px; }
+
+/* Tarjetas */
+.card {
+  background: rgba(19, 26, 51, .88);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  transition: transform .2s, border-color .2s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+h1 { margin: 0 0 6px; color: var(--accent); }
+
+h2 {
+  margin-top: 0;
+  color: var(--accent);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+p.sub { color: var(--muted); margin-top: 0; }
+
+/* Fórmulas */
+.formula {
+  font-size: 2rem;
+  text-align: center;
+  margin: 18px 0;
+  padding: 16px;
+  background: #0b1020;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  font-family: "Cambria Math", Georgia, serif;
+  overflow-x: auto;
+}
+
+ul { color: var(--muted); line-height: 1.7; }
+ul b { color: var(--text); }
+
+/* Formularios */
+label {
+  display: block;
+  margin: 12px 0 4px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2c3766;
+  background: #0b1020;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 201, 240, .25);
+}
+
+/* Botones */
+button, .btn {
+  margin-top: 16px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04121f;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform .15s, filter .15s;
+}
+
+button:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.result {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  color: var(--accent);
+  min-height: 1.5em;
+}
+
+.error {
+  color: var(--err);
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 107, 107, .1);
+  border: 1px solid var(--err);
+}
+
+/* Encabezado */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.top .btn { margin-top: 0; }
+.top p.sub { margin: 0; }
+
+/* Inicio de sesión */
+.login {
+  max-width: 380px;
+  margin: 12vh auto 0;
+  text-align: center;
+}
+
+.login label { text-align: left; }
+.login button { width: 100%; }
+
+/* Móvil */
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .card { padding: 20px; }
+  .formula { font-size: 1.3rem; }
+}
+
+/* ===== Fondo: edificios derrumbándose ===== */
+.wrap { position: relative; z-index: 1; }
+
+.ciudad {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Suelo */
+.ciudad::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6vh;
+  background: linear-gradient(#1a2347, #0b1020);
+  border-top: 1px solid #2c3766;
+}
+
+.edificio {
+  position: absolute;
+  bottom: 5.5vh;
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  border: 1px solid #2c3766;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, #141c3c 10px 16px),
+    repeating-linear-gradient(0deg, rgba(255, 214, 102, .35) 0 8px, transparent 8px 20px),
+    #141c3c;
+  transform-origin: bottom left;
+  opacity: .55;
+  animation: derrumbe 14s ease-in infinite;
+  animation-delay: var(--d);
+}
+
+/* Nube de polvo */
+.edificio::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: -30%;
+  width: 160%;
+  height: 70px;
+  background: radial-gradient(ellipse at center, rgba(200, 210, 235, .55), transparent 70%);
+  opacity: 0;
+  animation: polvo 14s ease-out infinite;
+  animation-delay: var(--d);
+}
+
+.edificio:nth-child(1) { --x: 1%;  --w: 90px;  --h: 280px; --d: 0s;  --giro: -14deg; }
+.edificio:nth-child(2) { --x: 11%; --w: 70px;  --h: 200px; --d: 2s;  --giro: 18deg; }
+.edificio:nth-child(3) { --x: 21%; --w: 110px; --h: 340px; --d: 4s;  --giro: -20deg; }
+.edificio:nth-child(4) { --x: 36%; --w: 80px;  --h: 240px; --d: 6s;  --giro: 15deg; }
+.edificio:nth-child(5) { --x: 48%; --w: 100px; --h: 310px; --d: 1s;  --giro: -16deg; }
+.edificio:nth-child(6) { --x: 62%; --w: 75px;  --h: 220px; --d: 5s;  --giro: 22deg; }
+.edificio:nth-child(7) { --x: 73%; --w: 120px; --h: 360px; --d: 3s;  --giro: -12deg; }
+.edificio:nth-child(8) { --x: 88%; --w: 85px;  --h: 260px; --d: 7s;  --giro: 17deg; }
+
+@keyframes derrumbe {
+  0%, 35% { transform: rotate(0) scaleY(1); opacity: .55; }
+  38% { transform: translateX(-3px) rotate(-.6deg); }
+  41% { transform: translateX(3px) rotate(.6deg); }
+  44% { transform: translateX(-4px) rotate(-.4deg); }
+  47% { transform: translateX(0) rotate(0) scaleY(1); }
+  60% { transform: rotate(var(--giro)) scaleY(.9); }
+  72% { transform: rotate(calc(var(--giro) * 1.6)) scaleY(.25); opacity: .5; }
+  80%, 92% { transform: rotate(calc(var(--giro) * 1.8)) scaleY(.08); opacity: .45; }
+  96% { transform: rotate(calc(var(--giro) * 1.8)) scaleY(.08); opacity: 0; }
+  97% { transform: rotate(0) scaleY(1); opacity: 0; }
+  100% { transform: rotate(0) scaleY(1); opacity: .55; }
+}
+
+@keyframes polvo {
+  0%, 55% { opacity: 0; transform: scale(.6); }
+  68% { opacity: .8; transform: scale(1.2); }
+  88% { opacity: 0; transform: scale(1.8); }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edificio, .edificio::after { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .edificio:nth-child(n+5) { display: none; }
+}
