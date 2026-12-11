@@ -32,7 +32,7 @@ $autenticado = !empty($_SESSION["acceso"]);
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fórmulas de Física</title>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <div class="ciudad" aria-hidden="true">
